@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Automation Discovery - Sasha Tripp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #2D3E50;
+            background: linear-gradient(135deg, #fafbfc 0%, #f5f7fb 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Watermark */
+        body::before {
+            content: "Sasha Tripp";
+            position: fixed;
+            top: 20px;
+            right: 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            opacity: 0.7;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1B2D49 0%, #2d4a6f 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 50px 30px;
+        }
+
+        .intro-section {
+            background: rgba(253, 247, 249, 0.8);
+            border-left: 5px solid #9D2D5A;
+            padding: 45px;
+            margin-bottom: 50px;
+            border-radius: 8px;
+            line-height: 1.8;
+            backdrop-filter: blur(10px);
+        }
+
+        .intro-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #1B2D49;
+            font-weight: 600;
+        }
+
+        .intro-section p {
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+            color: #444;
+        }
+
+        .intro-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-section strong {
+            color: #9D2D5A;
+            font-weight: 600;
+        }
+
+        /* Form Styles */
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1B2D49;
+            font-size: 1.05rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="number"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+            color: #2D3E50;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #9D2D5A;
+            box-shadow: 0 0 0 4px rgba(157, 45, 90, 0.08);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-help {
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Checkbox Group */
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #9D2D5A;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #2D3E50;
+        }
+
+        /* Section Header */
+        .section-header {
+            background: rgba(240, 246, 248, 0.8);
+            border-left: 5px solid #1E5A6D;
+            padding: 35px;
+            margin: 0 0 35px 0;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #1B2D49;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        /* Progress */
+        .progress-bar {
+            background: #e8e8e8;
+            height: 5px;
+            border-radius: 3px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #1E5A6D, #9D2D5A);
+            height: 100%;
+            width: 0;
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 50px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 14px 35px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1E5A6D 0%, #1B2D49 100%);
+            color: white;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 90, 109, 0.2);
+        }
+
+        .btn-back {
+            background: #e8e8e8;
+            color: #1B2D49;
+            font-weight: 600;
+        }
+
+        .btn-back:hover {
+            background: #ddd;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #1B2D49 0%, #2d4a6f 100%);
+            color: white;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(27, 45, 73, 0.25);
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(30, 90, 109, 0.1) 100%);
+            border-left: 5px solid #4CAF50;
+            padding: 50px 40px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .success-message h3 {
+            font-family: 'Playfair Display', serif;
+            color: #2E7D32;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .success-message p {
+            color: #558B2F;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+            font-size: 0.9rem;
+            border-top: 1px solid #e8e8e8;
+            margin-top: 80px;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        footer a {
+            color: #9D2D5A;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .intro-section,
+            .section-header {
+                padding: 25px 20px;
+            }
+
+            .checkbox-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            body::before {
+                font-size: 14px;
+                top: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Strategic Automation Discovery</h1>
+        <p>Let's find where AI and automation can make the biggest impact for your team—and build systems that run without you.</p>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Intro -->
+        <div class="intro-section">
+            <h2>Before We Talk</h2>
+            <p>I work with high-performing teams across real estate, entrepreneurship, and professional services. Every situation is different—which means the solutions are different too.</p>
+            <p>Before our 30-minute strategy call, I want to understand your specific situation: your team structure, where time is getting wasted, what systems are creating friction, and where you see the biggest opportunity.</p>
+            <p><strong>This form takes 10-12 minutes.</strong> Honest answers help me show up prepared with ideas tailored to you, not generic frameworks.</p>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-text" id="progressText">Section 1 of 10</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Form -->
+        <form id="intakeForm">
+            <!-- SECTION 1: Top 3 Repetitive Tasks -->
+            <div class="form-section active" id="section1">
+                <div class="section-header">
+                    <h3>Let's Start Here</h3>
+                    <p>What's taking up your time right now?</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="topTasks">List the top 3 places you repetitively spend time that you've wondered if you could automate. *</label>
+                    <textarea id="topTasks" name="topTasks" placeholder="Example: Email follow-ups, data entry, creating content outlines..." required></textarea>
+                    <div class="form-help">Be specific. These are often the quickest wins.</div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: About You -->
+            <div class="form-section" id="section2">
+                <div class="section-header">
+                    <h3>A Few Questions About You</h3>
+                    <p>Let's start with the basics.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="companyName">Company Name *</label>
+                    <input type="text" id="companyName" name="companyName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="revenue">Annual Revenue Range</label>
+                    <select id="revenue" name="revenue">
+                        <option value="">Select...</option>
+                        <option value="Under 500K">Under $500K</option>
+                        <option value="500K - 1M">$500K - $1M</option>
+                        <option value="1M - 3M">$1M - $3M</option>
+                        <option value="3M - 5M">$3M - $5M</option>
+                        <option value="5M - 10M">$5M - $10M</option>
+                        <option value="10M+">$10M+</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SECTION 3: Your Team -->
+            <div class="form-section" id="section3">
+                <div class="section-header">
+                    <h3>Your Team</h3>
+                    <p>Help me understand who you work with.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="teamSize">How many people are on your team? *</label>
+                    <input type="number" id="teamSize" name="teamSize" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="majorRoles">What are the major roles and positions? *</label>
+                    <textarea id="majorRoles" name="majorRoles" placeholder="e.g., Sales lead, Operations manager, Content creator" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="yourRole">What's your primary role? *</label>
+                    <input type="text" id="yourRole" name="yourRole" placeholder="e.g., CEO, Founder, Owner" required>
+                </div>
+            </div>
+
+            <!-- SECTION 4: Where You're Hitting Friction -->
+            <div class="form-section" id="section4">
+                <div class="section-header">
+                    <h3>Where You're Hitting Friction</h3>
+                    <p>Which of these takes up a lot of your time but could be done faster?</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Check all that apply:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="friction_content" name="frictions" value="Content Creation">
+                            <label for="friction_content">Content Creation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="friction_ai" name="frictions" value="AI/Automation">
+                            <label for="friction_ai">AI/Automation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="friction_admin" name="frictions" value="Admin/CRM">
+                            <label for="friction_admin">Admin/CRM</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="friction_legal" name="frictions" value="Legal">
+                            <label for="friction_legal">Legal</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="friction_financial" name="frictions" value="Financial">
+                            <label for="friction_financial">Financial</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="friction_marketing" name="frictions" value="Marketing">
+                            <label for="friction_marketing">Marketing</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="friction_hr" name="frictions" value="HR">
+                            <label for="friction_hr">HR</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="friction_other" name="frictions" value="Other">
+                            <label for="friction_other">Other</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 5: Your Bottleneck -->
+            <div class="form-section" id="section5">
+                <div class="section-header">
+                    <h3>Where Are YOU the Bottleneck?</h3>
+                    <p>What can only you do right now?</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="bottleneck">What processes, decisions, or tasks can only you handle? *</label>
+                    <textarea id="bottleneck" name="bottleneck" required></textarea>
+                    <div class="form-help">What slows things down when you're busy or unavailable?</div>
+                </div>
+            </div>
+
+            <!-- SECTION 6: Your Computer Time -->
+            <div class="form-section" id="section6">
+                <div class="section-header">
+                    <h3>How You Spend Your Computer Time</h3>
+                    <p>Where does most of it go?</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="yourComputerTime">What takes up most of your computer time? *</label>
+                    <textarea id="yourComputerTime" name="yourComputerTime" placeholder="Example: Email (3 hrs), Data entry (2 hrs), Content drafting (2 hrs)" required></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 7: Your Team's Computer Time -->
+            <div class="form-section" id="section7">
+                <div class="section-header">
+                    <h3>Your #2 / Right Hand Person</h3>
+                    <p>What about your most important team member?</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="teamComputerTime">What does most of THEIR computer time go to?</label>
+                    <textarea id="teamComputerTime" name="teamComputerTime"></textarea>
+                    <div class="form-help">If you don't have a #2, describe your most time-constrained team member.</div>
+                </div>
+            </div>
+
+            <!-- SECTION 8: Your Genius Zone -->
+            <div class="form-section" id="section8">
+                <div class="section-header">
+                    <h3>Your Genius Zone</h3>
+                    <p>What do you actually love doing?</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="geniusZone">What are your favorite things to do? What are you uniquely qualified to do? *</label>
+                    <textarea id="geniusZone" name="geniusZone" required></textarea>
+                    <div class="form-help">These are the things you should spend more time on.</div>
+                </div>
+            </div>
+
+            <!-- SECTION 9: Your Dread List -->
+            <div class="form-section" id="section9">
+                <div class="section-header">
+                    <h3>Your Dread List</h3>
+                    <p>The flip side: what do you hate doing?</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="dreadList">What do you dread, procrastinate on, or wish someone else was doing? *</label>
+                    <textarea id="dreadList" name="dreadList" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="futureProjects">Are there any major projects involving data analysis, information gathering, or routine tasks you'd like to discuss?</label>
+                    <textarea id="futureProjects" name="futureProjects"></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 10: Anything Else About AI -->
+            <div class="form-section" id="section10">
+                <div class="section-header">
+                    <h3>One More Thing</h3>
+                    <p>Is there anything else I need to know about why you're looking into AI automation?</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="anythingElse">Anything else? *</label>
+                    <textarea id="anythingElse" name="anythingElse" placeholder="Share any context, concerns, goals, or ideas..." required></textarea>
+                    <div class="form-help">This helps me personalize our conversation.</div>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <h3>✓ Thank You!</h3>
+                <p>Your answers are incredibly helpful. I'll review everything and reach out within 24 hours to schedule our strategy call. I'm looking forward to showing you what's possible.</p>
+            </div>
+        </form>
+
+        <!-- Navigation Buttons -->
+        <div class="button-group" id="buttonGroup">
+            <button type="button" class="btn-back" id="backBtn" style="display: none;">← Back</button>
+            <button type="button" class="btn-next" id="nextBtn">Next →</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Sasha Tripp | AI Architect & Keynote Speaker</p>
+        <p><a href="https://sashatripp.com">sashatripp.com</a></p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('intakeForm');
+        const sections = document.querySelectorAll('.form-section');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const nextBtn = document.getElementById('nextBtn');
+        const backBtn = document.getElementById('backBtn');
+        const successMessage = document.getElementById('successMessage');
+        const buttonGroup = document.getElementById('buttonGroup');
+        const totalSections = sections.length;
+
+        let currentSection = 0;
+
+        function updateProgress() {
+            const progress = ((currentSection + 1) / totalSections) * 100;
+            progressFill.style.width = progress + '%';
+            progressText.textContent = `Section ${currentSection + 1} of ${totalSections}`;
+        }
+
+        function showSection(index) {
+            sections.forEach((section, i) => {
+                section.classList.toggle('active', i === index);
+            });
+
+            backBtn.style.display = index > 0 ? 'block' : 'none';
+            nextBtn.textContent = index === totalSections - 1 ? 'Submit' : 'Next →';
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSection < totalSections - 1) {
+                currentSection++;
+                showSection(currentSection);
+            } else {
+                submitForm();
+            }
+        });
+
+        backBtn.addEventListener('click', () => {
+            if (currentSection > 0) {
+                currentSection--;
+                showSection(currentSection);
+            }
+        });
+
+        function submitForm() {
+            const formData = new FormData(form);
+            const data = {};
+            
+            data.topTasks = formData.get('topTasks');
+            data.firstName = formData.get('firstName');
+            data.companyName = formData.get('companyName');
+            data.email = formData.get('email');
+            data.phone = formData.get('phone');
+            data.revenue = formData.get('revenue');
+            data.teamSize = formData.get('teamSize');
+            data.majorRoles = formData.get('majorRoles');
+            data.yourRole = formData.get('yourRole');
+            data.bottleneck = formData.get('bottleneck');
+            data.yourComputerTime = formData.get('yourComputerTime');
+            data.teamComputerTime = formData.get('teamComputerTime');
+            data.geniusZone = formData.get('geniusZone');
+            data.dreadList = formData.get('dreadList');
+            data.futureProjects = formData.get('futureProjects');
+            data.anythingElse = formData.get('anythingElse');
+
+            const frictions = [];
+            document.querySelectorAll('input[name="frictions"]:checked').forEach(el => {
+                frictions.push(el.value);
+            });
+            data.frictions = frictions.join(', ');
+
+            fetch('https://formspree.io/f/xgawrprw', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (response.ok) {
+                    form.style.display = 'none';
+                    buttonGroup.style.display = 'none';
+                    successMessage.classList.add('active');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('There was an error submitting the form. Please try again.');
+            });
+        }
+
+        showSection(0);
+    </script>
+</body>
+</html>
