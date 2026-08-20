@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Automation Discovery - Sasha Tripp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #1B2D49;
+            background: #ffffff;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1B2D49 0%, #2d4a6f 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        .intro-section {
+            background: #FDF7F9;
+            border-left: 4px solid #9D2D5A;
+            padding: 40px;
+            margin-bottom: 50px;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+
+        .intro-section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1B2D49;
+        }
+
+        .intro-section p {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .intro-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-section strong {
+            color: #9D2D5A;
+        }
+
+        /* The Approach */
+        .approach {
+            background: #f0f6f8;
+            border-left: 4px solid #1E5A6D;
+            padding: 40px;
+            margin-bottom: 50px;
+            border-radius: 4px;
+        }
+
+        .approach h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #1B2D49;
+        }
+
+        .approach ol {
+            margin-left: 20px;
+            line-height: 1.9;
+        }
+
+        .approach li {
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .approach em {
+            color: #1E5A6D;
+            font-weight: 500;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: #f9f9f9;
+            padding: 50px 30px;
+            border-radius: 8px;
+            margin-top: 50px;
+        }
+
+        .form-section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #1B2D49;
+        }
+
+        .form-section p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Notion Form Embed */
+        .notion-form-wrapper {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            min-height: 900px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .notion-form-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 900px;
+            border: none;
+        }
+
+        /* Next Steps */
+        .next-steps {
+            background: #FDF7F9;
+            padding: 40px 30px;
+            border-radius: 8px;
+            margin-top: 50px;
+        }
+
+        .next-steps h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #1B2D49;
+        }
+
+        .steps-list {
+            list-style: none;
+        }
+
+        .steps-list li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .steps-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #9D2D5A;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1B2D49 0%, #2d4a6f 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 60px;
+        }
+
+        .cta-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 1.05rem;
+            margin-bottom: 0;
+            opacity: 0.95;
+        }
+
+        .cta-section a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        footer a {
+            color: #9D2D5A;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .intro-section,
+            .approach {
+                padding: 30px 20px;
+            }
+
+            .form-section {
+                padding: 30px 20px;
+            }
+
+            .notion-form-wrapper {
+                min-height: 1000px;
+            }
+
+            .notion-form-wrapper iframe {
+                min-height: 1000px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Strategic Automation Discovery</h1>
+        <p>Let's find where AI and automation can make the biggest impact for your team—and build systems that run without you.</p>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Intro -->
+        <div class="intro-section">
+            <h2>Before We Talk</h2>
+            <p>I work with high-performing teams across real estate, entrepreneurship, and professional services. Every situation is different—which means the solutions are different too.</p>
+            <p>Before our 30-minute strategy call, I want to understand your specific situation: your team structure, where time is getting wasted, what systems are creating friction, and where you see the biggest opportunity.</p>
+            <p><strong>This intake form takes 5-10 minutes.</strong> Honest answers help me show up prepared with ideas tailored to you, not generic frameworks.</p>
+        </div>
+
+        <!-- The Approach -->
+        <div class="approach">
+            <h3>How This Works</h3>
+            <ol>
+                <li><strong>You fill this out →</strong> <em>I understand your situation</em></li>
+                <li><strong>I review →</strong> <em>I develop specific ideas based on your answers</em></li>
+                <li><strong>We call →</strong> <em>30 minutes of real strategy (and I recommend the best path forward for you)</em></li>
+                <li><strong>You decide →</strong> <em>Whether to move forward, and how (done-with-you vs. done-for-you)</em></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section">
+        <div class="container">
+            <h2>Let's Get Specific</h2>
+            <p>Answer honestly. The more specific you are about your situation, the more valuable our call will be.</p>
+            
+            <!-- Notion Form Embed -->
+            <div class="notion-form-wrapper">
+                <iframe src="https://app.notion.com/p/2e1c84db45204321ace4a110e8d48b20?v=bdaf235132c248cd874169497d0c9c16&source=copy_link"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Next Steps -->
+    <div class="container">
+        <div class="next-steps">
+            <h3>What Happens Next</h3>
+            <ul class="steps-list">
+                <li><strong>You submit →</strong> I read and get context about your situation</li>
+                <li><strong>I prepare →</strong> I develop specific ideas based on your answers</li>
+                <li><strong>We call →</strong> 30 minutes of real, tailored strategy</li>
+                <li><strong>You decide →</strong> Yes, no, or let's explore further</li>
+            </ul>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h3>Looking forward to seeing what we can build together.</h3>
+            <p>Questions before you start? <a href="mailto:sasha@sashatripp.com">Ping me.</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Sasha Tripp | AI Architect & Keynote Speaker</p>
+        <p><a href="https://realsashatripp.com">realsashatripp.com</a> | <a href="https://sashatripp.com">sashatripp.com</a></p>
+    </footer>
+</body>
+</html>
